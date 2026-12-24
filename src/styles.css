@@ -548,6 +548,9 @@ select:focus-visible,
   border-top: 1px dashed var(--line);
   font-size: 12.5px;
   line-height: 1.5;
+  /* 保留說明裡按 Enter 換的行 */
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
   display: -webkit-box;
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;

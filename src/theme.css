@@ -1,0 +1,1226 @@
+/* ══════════════════════════════════════════════════════════════
+   介面主題：柔和灰階＋綠色強調
+   淺灰底、圓角浮動面板、無外框的膠囊按鈕，只在重要的地方用綠色。
+   在 styles.css 之後載入，覆蓋前面的基本樣式。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --bg: #d9d9d9;
+  --panel: #efefef;
+  --surface: #e2e2e2;
+  --surface-hover: #d6d6d6;
+  --card: #f6f6f6;
+  --line: rgba(0, 0, 0, 0.07);
+  --text: #141414;
+  --muted: #7b7b7b;
+  --accent: #1a9b62;
+  --accent-hover: #15824f;
+  --accent-soft: #dff1e8;
+  --new: #1a9b62;
+  --radius: 18px;
+  --panel-radius: 24px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+  font-family: 'Manrope', system-ui, 'Microsoft JhengHei', 'PingFang TC', 'Noto Sans TC', sans-serif;
+  letter-spacing: 0.005em;
+}
+body {
+  background: var(--bg);
+}
+h3 {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* ── 按鈕：無外框的灰色膠囊 */
+.btn {
+  border: 0;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 8px 14px;
+  font-weight: 500;
+  transition: background 0.15s;
+}
+.btn:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+.btn-ghost {
+  background: transparent;
+}
+.btn-small {
+  padding: 5px 10px;
+  border-radius: 10px;
+}
+.btn-danger {
+  color: #c62828;
+}
+.btn-round {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+
+/* ── 輸入框 */
+input[type='text'],
+input[type='search'],
+textarea,
+select {
+  border: 1px solid transparent;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 8px 12px;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+input[type='text']:focus,
+input[type='search']:focus,
+textarea:focus,
+select:focus {
+  background: #f7f7f7;
+  border-color: rgba(0, 0, 0, 0.12);
+}
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.field {
+  font-weight: 500;
+  margin-top: 16px;
+}
+
+/* ── 分段按鈕：灰色底槽，選中的那格浮起來 */
+.seg {
+  border: 0;
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 2px;
+}
+.seg button {
+  border-radius: 9px;
+  padding: 6px 12px;
+  color: #4a4a4a;
+}
+.seg button + button {
+  border-left: 0;
+}
+.seg button:hover:not(.on):not(:disabled) {
+  background: rgba(0, 0, 0, 0.05);
+}
+.seg button.on {
+  background: #fbfbfb;
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+.seg button.on.major {
+  background: #ea580c;
+  color: #fff;
+}
+.swatch {
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+/* ── 版面：頂部工具列浮在灰底上，左中右三塊是圓角面板 */
+.toolbar {
+  background: transparent;
+  border-bottom: 0;
+  padding: 12px 16px;
+  gap: 8px;
+}
+.brand {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-right: 6px;
+}
+.brand::before {
+  content: '';
+  width: 26px;
+  height: 26px;
+  border-radius: 9px;
+  background: var(--text);
+  box-shadow:
+    inset 0 0 0 7px var(--text),
+    inset 0 0 0 20px #fff;
+}
+.toolbar .folder {
+  background: var(--panel);
+  padding: 8px 14px;
+  border-radius: 12px;
+  font-size: 13px;
+}
+.toolbar .btn:not(.btn-primary) {
+  background: var(--panel);
+}
+.toolbar .btn:not(.btn-primary):hover:not(:disabled) {
+  background: #f7f7f7;
+}
+.toolbar .search {
+  background: var(--panel);
+}
+.toolbar .seg {
+  background: var(--panel);
+}
+.save {
+  background: var(--panel);
+  padding: 8px 12px;
+  border-radius: 12px;
+}
+.main {
+  padding: 0 12px 12px;
+}
+.browser,
+.side {
+  background: var(--panel);
+  border: 0;
+  border-radius: var(--panel-radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.side {
+  padding: 20px;
+  overflow-y: auto;
+}
+.board {
+  border-radius: var(--panel-radius);
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.04);
+}
+.splitter {
+  width: 12px;
+  margin: 0;
+}
+.splitter:hover,
+.splitter:active {
+  background: transparent;
+  opacity: 1;
+}
+.splitter::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 36px;
+  border-radius: 2px;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.15);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.splitter:hover::after,
+.splitter:active::after {
+  opacity: 1;
+}
+
+/* ── 左側：白板選單與檔案瀏覽 */
+.br-boards {
+  background: transparent;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 14px 12px;
+}
+.br-head {
+  padding: 10px 14px 6px;
+}
+.br-nav {
+  padding: 10px 10px 0;
+}
+.br-navbtn {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+.br-navbtn:hover:not(:disabled) {
+  background: var(--surface);
+}
+.br-crumbs button:hover {
+  background: var(--surface);
+}
+.br-list {
+  padding: 4px 6px 10px;
+}
+.br-row {
+  border-radius: 10px;
+  min-height: 32px;
+  padding: 5px 8px 5px 10px;
+}
+.br-row:hover {
+  background: var(--surface);
+}
+.br-act {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+}
+.br-act:hover {
+  background: #fff;
+}
+.br-file.placed .br-act {
+  color: var(--accent);
+}
+.br-file.highlight {
+  background: var(--accent-soft);
+}
+.ext {
+  background: rgba(0, 0, 0, 0.06);
+  color: #3d3d3d;
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+
+/* ── 白板上的卡片 */
+.card {
+  background: var(--card);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: var(--radius);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 6px 18px rgba(0, 0, 0, 0.06);
+}
+.card-thumb {
+  background: #ececec;
+  border-bottom: 0;
+}
+.card-body {
+  padding: 12px 14px 13px;
+}
+.card-name {
+  font-weight: 600;
+  font-size: 14.5px;
+}
+.card-meta {
+  margin-top: 3px;
+}
+.card-foot {
+  margin-top: 9px;
+}
+.card-note {
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.tag {
+  top: 10px;
+  padding: 3px 9px;
+  font-weight: 600;
+}
+.tag-current,
+.tag-new {
+  background: var(--accent);
+}
+/* 沒選外框顏色的卡片：幾乎看不到的細邊，靠陰影浮起來 */
+.folder-card:not(.tinted),
+.blank-card:not(.tinted),
+.folder-card.selected:not(.tinted),
+.blank-card.selected:not(.tinted),
+.card.selected:not(.tinted) {
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+.card.tinted {
+  border: 1.5px solid var(--card-accent);
+  border-top: 4px solid var(--card-accent);
+}
+.card.selected,
+.shortcut.selected,
+.image-node.selected {
+  outline: 2.5px solid var(--accent);
+  outline-offset: 4px;
+}
+.card.selected {
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 10px 26px rgba(0, 0, 0, 0.1);
+}
+.shortcut {
+  background: var(--card);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 6px 18px rgba(0, 0, 0, 0.06);
+}
+.shortcut.selected {
+  border-color: rgba(0, 0, 0, 0.06);
+}
+.image-node {
+  border-radius: 14px;
+}
+.react-flow__handle {
+  background: #fff;
+  border: 2px solid #9a9a9a;
+}
+.react-flow__handle:hover,
+.react-flow__handle.connectingto {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.edge-label {
+  background: #fafafa;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  padding: 3px 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+}
+.edge-label.major {
+  border-color: #f0a472;
+}
+.edge-label.selected {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.react-flow__nodesselection-rect,
+.react-flow__selection {
+  background: rgba(26, 155, 98, 0.06) !important;
+  border: 1px solid rgba(26, 155, 98, 0.35) !important;
+  border-radius: 8px;
+}
+
+/* ── 白板角落的縮放鈕、小地圖、調色盤 */
+.react-flow__controls {
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: var(--shadow) !important;
+}
+.react-flow__controls-button {
+  background: var(--panel) !important;
+  border-bottom: 1px solid var(--line) !important;
+  width: 32px !important;
+  height: 32px !important;
+}
+.react-flow__controls-button:hover {
+  background: #f8f8f8 !important;
+}
+.react-flow__minimap {
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel) !important;
+  box-shadow: var(--shadow);
+}
+.react-flow__attribution {
+  background: transparent !important;
+  opacity: 0.4;
+}
+.bg-pop {
+  background: var(--panel);
+  border: 0;
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: var(--shadow);
+}
+
+/* ── 右側面板 */
+.side-thumb {
+  border: 0;
+  border-radius: 16px;
+  background: #e8e8e8;
+}
+.file-row {
+  background: rgba(0, 0, 0, 0.035);
+  border-radius: 12px;
+  padding: 8px 10px;
+  margin-top: 6px;
+  border: 0;
+}
+.file-acts button,
+.file-acts a {
+  border-radius: 8px;
+}
+.callout {
+  background: #f6efe6;
+  border: 0;
+  border-radius: 14px;
+}
+.group-bar {
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: #0f5c3a;
+  padding: 10px 12px;
+}
+.tag-toggle {
+  border-width: 1.5px;
+}
+
+/* ── 對話框、提示、浮動進度 */
+.modal {
+  background: rgba(30, 30, 30, 0.35);
+  backdrop-filter: blur(6px);
+}
+.dialog,
+.viewer,
+.annotator {
+  background: var(--panel);
+  border-radius: var(--panel-radius);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+.dialog {
+  padding: 24px;
+  gap: 12px;
+}
+.choice {
+  border: 1.5px solid transparent;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.choice:hover,
+.choice:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.toast {
+  background: rgba(20, 20, 20, 0.88);
+  backdrop-filter: blur(8px);
+  border-radius: 14px;
+  padding: 10px 18px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.toast-err {
+  background: #c62828;
+}
+.viewer-chip {
+  background: rgba(246, 246, 246, 0.92);
+  backdrop-filter: blur(10px);
+  border: 0;
+  border-left: 4px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.16);
+}
+.pick-banner,
+.preview-banner {
+  border-radius: 14px;
+}
+.progress {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.progress i {
+  background: var(--accent);
+  border-radius: 99px;
+}
+.chip {
+  border-radius: 10px;
+}
+
+/* ── 開始畫面 */
+.start-card {
+  background: var(--panel);
+  border: 0;
+  border-radius: 28px;
+  padding: 32px;
+  box-shadow: var(--shadow);
+}
+.start-card h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.recent-row {
+  border-radius: 14px;
+}
+
+/* 3D 檢視器底色：中性灰，和整體介面一致 */
+.viewer-stage {
+  background: #ececec;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   滿版白板＋半透明浮動面板
+   白板鋪滿整個視窗，工具列和左右面板是浮在上面的毛玻璃，
+   隱約看得到底下的白板。
+   ══════════════════════════════════════════════════════════════ */
+:root {
+  --glass: rgba(242, 242, 242, 0.72);
+  --glass-strong: rgba(244, 244, 244, 0.86);
+  --glass-border: rgba(255, 255, 255, 0.55);
+  --glass-blur: blur(18px) saturate(1.4);
+  --surface: rgba(0, 0, 0, 0.055);
+  --surface-hover: rgba(0, 0, 0, 0.09);
+  --gap: 12px;
+  --top: 72px; /* 工具列下緣：面板從這裡開始 */
+  --float-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 12px 32px rgba(0, 0, 0, 0.1);
+}
+
+.app {
+  position: relative;
+  overflow: hidden;
+}
+.main {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  display: block;
+}
+.board {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ── 浮動面板 */
+.browser,
+.side {
+  position: absolute;
+  top: var(--top);
+  bottom: var(--gap);
+  z-index: 6;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--panel-radius);
+  box-shadow: var(--float-shadow);
+}
+.browser {
+  left: var(--gap);
+}
+.side {
+  right: var(--gap);
+}
+.splitter {
+  position: absolute;
+  top: var(--top);
+  bottom: var(--gap);
+  width: var(--gap);
+  z-index: 7;
+}
+.splitter-left {
+  left: calc(var(--gap) + var(--browser-w, 280px));
+}
+.splitter-right {
+  right: calc(var(--gap) + var(--side-w, 320px));
+}
+
+/* ── 白板角落的東西避開兩側面板 */
+.board .react-flow__panel.top {
+  top: calc(var(--top) - 15px);
+}
+.board .react-flow__panel.left {
+  left: calc(var(--browser-w, 280px) + var(--gap) * 2);
+}
+.board .react-flow__panel.right {
+  right: var(--gap);
+}
+.main:has(> .side) .board .react-flow__panel.right {
+  right: calc(var(--side-w, 320px) + var(--gap) * 2);
+}
+.board .react-flow__panel.bottom {
+  bottom: 0;
+}
+.pick-banner,
+.preview-banner {
+  top: var(--top);
+}
+.react-flow__controls,
+.react-flow__minimap,
+.bg-pop {
+  background: var(--glass-strong) !important;
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+}
+.react-flow__controls-button {
+  background: transparent !important;
+}
+
+/* ── 工具列：一排浮在白板上的毛玻璃膠囊 */
+.toolbar {
+  position: absolute;
+  top: var(--gap);
+  left: var(--gap);
+  right: var(--gap);
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  flex-wrap: nowrap;
+  pointer-events: none; /* 膠囊之間的空隙讓滑鼠穿過去操作白板 */
+}
+.tb-group {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 48px;
+  padding: 0 6px;
+  background: var(--glass);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: var(--float-shadow);
+  flex-shrink: 0;
+}
+.tb-brand {
+  padding: 0 6px 0 12px;
+  min-width: 0;
+  flex-shrink: 1;
+}
+.toolbar .brand {
+  font-size: 16px;
+  white-space: nowrap;
+  margin-right: 4px;
+  gap: 9px;
+}
+.toolbar .brand::before {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  box-shadow:
+    inset 0 0 0 6px var(--text),
+    inset 0 0 0 20px #fff;
+}
+.tb-divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: 0 6px;
+  flex-shrink: 0;
+}
+.tb-folder {
+  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  min-width: 0;
+}
+.tb-folder:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+.tb-folder-name {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  color: var(--text);
+}
+.tb-search {
+  flex: 1;
+  min-width: 140px;
+  max-width: 440px;
+  margin: 0 auto;
+  padding: 0 14px;
+  gap: 8px;
+  color: var(--muted);
+  cursor: text;
+}
+.tb-search input[type='search'] {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  height: 100%;
+}
+.tb-search input[type='search']:focus {
+  background: transparent;
+  border: 0;
+}
+.tb-search input:focus-visible {
+  outline: none;
+}
+.tb-search:focus-within {
+  box-shadow:
+    0 0 0 2px var(--accent),
+    var(--float-shadow);
+}
+.tb-icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: #3a3a3a;
+  cursor: pointer;
+  padding: 0;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.tb-icon:hover:not(:disabled) {
+  background: var(--surface);
+  color: var(--text);
+}
+.tb-icon.on {
+  background: var(--text);
+  color: #fff;
+}
+.tb-icon:disabled {
+  color: #b5b5b5;
+  cursor: default;
+}
+.tb-icon:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+.tb-icon.spinning svg {
+  animation: spin 0.9s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.tb-badge i {
+  position: absolute;
+  top: 2px;
+  right: 1px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 10px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 16px;
+}
+.tb-save {
+  padding: 0 14px;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  background: var(--glass);
+}
+.save-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.save-dirty .save-dot,
+.save-saving .save-dot {
+  background: #e0a030;
+}
+.save-error {
+  color: var(--danger);
+}
+.save-error .save-dot {
+  background: var(--danger);
+}
+
+/* 視窗窄的時候：先把存檔文字收起來，只留圓點；再收品牌名稱 */
+@media (max-width: 1200px) {
+  .tb-save span {
+    display: none;
+  }
+  .tb-save {
+    padding: 0 16px;
+  }
+}
+@media (max-width: 980px) {
+  .toolbar .brand {
+    font-size: 0;
+    gap: 0;
+  }
+  .tb-folder-name {
+    max-width: 120px;
+  }
+}
+
+/* ── 面板裡的東西配合半透明底 */
+.br-boards {
+  border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+.br-act:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+.file-row {
+  background: rgba(255, 255, 255, 0.45);
+}
+.card-thumb {
+  background: #ececec;
+}
+
+/* 存檔狀態改用雲朵圖示：綠色打勾＝已存、橘色＝儲存中、紅色＝失敗 */
+.tb-save svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.save-dirty svg,
+.save-saving svg {
+  color: #d08a1e;
+}
+.save-error svg {
+  color: var(--danger);
+}
+
+/* ── 搜尋：不符合的卡片、線、標籤都變淡 */
+.react-flow__node.search-dim {
+  opacity: 0.18;
+  transition: opacity 0.15s;
+}
+.react-flow__edge.search-dim {
+  opacity: 0.12;
+}
+.edge-label.search-dim {
+  opacity: 0.15;
+}
+.tb-count {
+  font-size: 12px;
+  color: var(--accent);
+  white-space: nowrap;
+  font-weight: 600;
+}
+.tb-count.none {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+/* ── 資料夾選單 */
+.tb-brand {
+  position: relative;
+}
+.tb-folder.open {
+  background: var(--surface);
+  color: var(--text);
+}
+.folder-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 280px;
+  max-width: 360px;
+  padding: 8px;
+  background: var(--glass-strong);
+  -webkit-backdrop-filter: var(--glass-blur);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--panel-radius);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.fm-current {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 4px;
+}
+.fm-current b {
+  font-size: 14.5px;
+}
+.fm-head {
+  font-size: 11.5px;
+  color: var(--muted);
+  padding: 6px 10px 2px;
+}
+.fm-item {
+  font: inherit;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+.fm-item:hover {
+  background: var(--surface);
+}
+.fm-item svg {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.fm-other {
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 8px 8px;
+  padding-top: 10px;
+}
+
+/* ══ 調整：圓角收小，左側面板更透明 ══ */
+:root {
+  --radius: 12px;
+  --panel-radius: 16px;
+}
+.tb-group {
+  border-radius: 12px;
+}
+.tb-icon,
+.tb-folder {
+  border-radius: 8px;
+}
+.btn,
+input[type='text'],
+input[type='search'],
+textarea,
+select,
+.seg {
+  border-radius: 8px;
+}
+.btn-small,
+.seg button,
+.br-row,
+.br-navbtn,
+.br-act,
+.file-acts button,
+.file-acts a {
+  border-radius: 6px;
+}
+.file-row,
+.side-thumb,
+.choice,
+.callout,
+.group-bar,
+.shortcut,
+.image-node,
+.react-flow__controls,
+.react-flow__minimap,
+.bg-pop,
+.toast,
+.viewer-chip {
+  border-radius: 10px;
+}
+.start-card {
+  border-radius: 18px;
+}
+.ext {
+  border-radius: 4px;
+}
+.browser {
+  background: rgba(242, 242, 242, 0.48);
+}
+
+/* 選單疊在左側面板上，要夠不透明才不會和底下的字混在一起 */
+.folder-menu {
+  background: rgba(248, 248, 248, 0.97);
+  z-index: 20;
+}
+
+/* ── 白板切換選單（取代瀏覽器內建的下拉選單） */
+.board-pick {
+  position: relative;
+}
+.board-pick-btn {
+  font: inherit;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+}
+.board-pick-btn:hover {
+  background: var(--surface-hover);
+}
+.board-pick-btn.open {
+  background: rgba(255, 255, 255, 0.75);
+  border-color: rgba(0, 0, 0, 0.1);
+}
+.board-pick-btn small {
+  flex-shrink: 0;
+}
+.board-pick-btn b {
+  flex: 1;
+  min-width: 0;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.board-pick-btn svg {
+  color: var(--muted);
+  flex-shrink: 0;
+  transition: transform 0.15s;
+}
+.board-pick-btn.open svg {
+  transform: rotate(180deg);
+}
+.board-pick-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 6px;
+  background: #fafafa;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: 10px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.board-pick-item {
+  font: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+.board-pick-item:hover {
+  background: var(--surface);
+}
+.board-pick-item.on {
+  font-weight: 600;
+}
+.board-pick-item.on svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.board-pick-new {
+  color: var(--muted);
+  margin-top: 4px;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 6px 6px;
+  padding-top: 10px;
+}
+.board-pick-new:hover {
+  color: var(--text);
+}
+.br-board-actions {
+  margin-top: 10px;
+}
+
+/* 右側面板高度跟著內容走：內容少（例如只是選了幾個項目）就是一小塊，內容多才拉長並可捲動 */
+.side {
+  bottom: auto;
+  max-height: calc(100% - var(--top) - var(--gap));
+}
+.side > p.muted.small:last-child {
+  margin-bottom: 0;
+}
+
+/* ── 左下角空間用量：一行三個小圖示，不改變原本的高度 */
+.cache-row {
+  gap: 8px;
+}
+.usage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.usage-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: default;
+}
+.usage-item svg {
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+.cache-row .btn-small {
+  flex-shrink: 0;
+}
+
+.cache-row {
+  background: transparent;
+}
+
+/* ── 實驗室 logo（已去背的透明 PNG） */
+.brand::before {
+  content: none;
+}
+.logo {
+  height: 24px;
+  width: auto;
+
+  flex-shrink: 0;
+}
+.toolbar .logo {
+  height: 22px;
+}
+.brand-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.brand-title .logo {
+  height: 32px;
+}
+
+/* ── 已移除的檔案：保留原本的名字，劃掉表示不見了 */
+.card-missing {
+  background: rgba(255, 255, 255, 0.55);
+  border: 1.5px dashed #c9c9c9;
+}
+.missing-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  color: #b4532a;
+  background: #fbe9df;
+  border-radius: 4px;
+  padding: 2px 7px;
+  margin-bottom: 6px;
+}
+.gone-name {
+  text-decoration: line-through;
+  text-decoration-color: rgba(0, 0, 0, 0.35);
+  color: #555;
+}
+.gone-name small {
+  text-decoration: none;
+  display: inline-block;
+}
+.file-missing {
+  opacity: 0.75;
+  border: 1px dashed #d0d0d0;
+  background: transparent;
+}
+.file-missing .break:first-child {
+  text-decoration: line-through;
+  text-decoration-color: rgba(0, 0, 0, 0.35);
+}
+.file-missing small {
+  color: #b4532a;
+}

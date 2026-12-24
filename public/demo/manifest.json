@@ -1,0 +1,101 @@
+[
+  {
+    "id": "bracket_v1.stl",
+    "name": "bracket_v1.stl",
+    "path": "固定架",
+    "size": 58684,
+    "modifiedTime": "2026-09-19T06:30:00.000Z",
+    "version": "58684-62",
+    "modifiedBy": "阿凱"
+  },
+  {
+    "id": "bracket_v2.stl",
+    "name": "bracket_v2.stl",
+    "path": "固定架",
+    "size": 78284,
+    "modifiedTime": "2026-10-03T06:30:00.000Z",
+    "version": "78284-48",
+    "modifiedBy": "阿凱"
+  },
+  {
+    "id": "bracket_v3.stl",
+    "name": "bracket_v3.stl",
+    "path": "固定架",
+    "size": 98684,
+    "modifiedTime": "2026-10-21T06:30:00.000Z",
+    "version": "98684-30",
+    "modifiedBy": "Amy"
+  },
+  {
+    "id": "bracket_v3.sldprt",
+    "name": "bracket_v3.sldprt",
+    "path": "固定架",
+    "size": 22000,
+    "modifiedTime": "2026-10-21T06:30:00.000Z",
+    "version": "22000-30",
+    "modifiedBy": "Amy"
+  },
+  {
+    "id": "bracket_redesign_A.stl",
+    "name": "bracket_redesign_A.stl",
+    "path": "固定架/L型改版",
+    "size": 1084,
+    "modifiedTime": "2026-10-30T06:30:00.000Z",
+    "version": "1084-21",
+    "modifiedBy": "Amy"
+  },
+  {
+    "id": "bracket_redesign_B.stl",
+    "name": "bracket_redesign_B.stl",
+    "path": "固定架/L型改版",
+    "size": 1484,
+    "modifiedTime": "2026-11-11T06:30:00.000Z",
+    "version": "1484-9",
+    "modifiedBy": "小陳"
+  },
+  {
+    "id": "motor_mount_final.stl",
+    "name": "motor_mount_final.stl",
+    "path": "馬達座",
+    "size": 58484,
+    "modifiedTime": "2026-10-11T06:30:00.000Z",
+    "version": "58484-40",
+    "modifiedBy": "小陳"
+  },
+  {
+    "id": "motor_mount_final2.stl",
+    "name": "motor_mount_final2.stl",
+    "path": "馬達座",
+    "size": 78084,
+    "modifiedTime": "2026-11-04T06:30:00.000Z",
+    "version": "78084-16",
+    "modifiedBy": "小陳"
+  },
+  {
+    "id": "motor_mount_concept.f3d",
+    "name": "motor_mount_concept.f3d",
+    "path": "馬達座",
+    "size": 15300,
+    "modifiedTime": "2026-09-26T06:30:00.000Z",
+    "version": "15300-55",
+    "modifiedBy": "小陳"
+  },
+  {
+    "id": "bracket_測試紀錄.txt",
+    "name": "bracket_測試紀錄.txt",
+    "path": "固定架",
+    "size": 1680,
+    "modifiedTime": "2026-10-23T06:30:00.000Z",
+    "version": "1680-28",
+    "modifiedBy": "Amy"
+  },
+  {
+    "id": "spacer.step",
+    "name": "spacer.step",
+    "path": "",
+    "size": 8010,
+    "modifiedTime": "2026-11-15T06:30:00.000Z",
+    "version": "8010-5",
+    "modifiedBy": "Amy"
+  }
+]

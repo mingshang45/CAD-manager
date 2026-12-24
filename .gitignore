@@ -1,0 +1,7 @@
+node_modules
+dist
+.tools
+.env.local
+test-files
+# copied from node_modules by scripts/copy-assets.mjs on npm install
+public/rhino3dm/

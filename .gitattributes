@@ -1,0 +1,9 @@
+# CAD files: store byte-for-byte, never convert line endings
+*.step -text
+*.stp -text
+*.stl -text
+*.sldprt binary
+*.sldasm binary
+*.f3d binary
+*.3dm binary
+*.wasm binary
